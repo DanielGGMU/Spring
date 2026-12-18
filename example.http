@@ -1,0 +1,80 @@
+GET http://localhost:55750/api
+content-type: application/json
+###
+GET http://localhost:55750/api/api/locations
+content-type: application/json
+###
+GET http://localhost:55750/api/measurements/36
+content-type: application/json
+###
+
+POST http://localhost:55750/api/locations
+Content-Type: application/json
+
+{
+  "city": "Szczecin",
+  "country": "PL",
+  "latitude": 53.4285,
+  "longitude": 14.5528
+}
+###
+
+POST http://localhost:55750/api/locations
+Content-Type: application/json
+
+{
+  "city": "Police",
+  "country": "PL",
+  "latitude": 55.5521,
+  "longitude": 14.5718
+}
+###
+POST http://localhost:55750/api/measurements
+Content-Type: application/json
+
+{
+  "date": "2026-12-01",
+  "temperature": 4.5,
+  "location": "http://localhost:55750/api/locations/33"
+}
+###
+GET http://localhost:55750/api/locations
+###
+GET http://localhost:55750/api/locations/33
+###
+GET http://localhost:55750/api/locations/33/measurements
+###
+PATCH http://localhost:55750/api/measurements/36
+
+{
+  "temperature": 6.2
+}
+###
+PUT http://localhost:55750/api/locations/33
+
+{
+  "city": "Szczecin",
+  "country": "PL",
+  "latitude": 53.4289,
+  "longitude": 14.5530
+}
+###
+GET http://localhost:55750/api/locations/search
+###
+GET http://localhost:55750/api/measurements/search
+###
+# Wyszukiwanie po mieście:
+GET http://localhost:55750/api/locations/search/findByCity?city=Szczecin
+###
+# Wyszukiwanie po kraju ze stronicowaniem:
+GET http://localhost:55750/api/locations/search/findByCountry?country=PL&page=0&size=1
+###
+
+# Wyszukiwanie pomiarów po dacie i lokalizacji ze stronicowaniem:
+GET http://localhost:55750/api/measurements/search/findByDateGreaterThanEqualAndLocation?date=2026-12-01&location=/locations/33&page=0&size=5
+
+
+###
+DELETE http://localhost:55750/api/measurements/36
+###
+DELETE http://localhost:55750/api/locations/1
